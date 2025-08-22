@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Tizimga kirish</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="alert-box" class="alert success" style="display: none;"></div>
+
+  <div class="login-page">
+    <div class="login-box">
+      <a href="GUZAL.HTML" class="back-btn" style="color: #fff;">Orqaga</a>
+      <h2>Tizimga kirish</h2>
+      <form id="login-form">
+        <input type="text" name="username" placeholder="Foydalanuvchi nomi" required />
+        <input type="password" name="password" placeholder="Parol" required />
+        <button type="submit" class="btn-large">Kirish</button>
+      </form>
+  <p>Akkauntingiz yo‘qmi? <a href="ruyhat.html" id="register-link">Ro‘yxatdan o‘tish</a></p><a href="ruyhat.html" id="register-link">Ro‘yxatdan o‘tish</a>
+    </div>
+  </div>
+  <style>
+    /* style.css */
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.login-box {
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.btn-large {
+  width: 100%;
+  padding: 12px;
+  background-color: #00f2fe;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-large:hover {
+  background-color: #4facfe;
+}
+
+.alert {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: white;
+  z-index: 9999;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  opacity: 0.95;
+}
+
+.alert.success {
+  background-color: #28a745;
+}
+
+.alert.error {
+  background-color: #dc3545;
+}
+
+.alert.show {
+  display: block;
+}
+
+a {
+  color: #00f2fe;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: none;
+  border: 1px solid #fff;
+  padding: 8px 15px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+  </style>
+
+  <script>
+  const form = document.getElementById('login-form');
+
+  function showAlert(message, duration = 3000) {
+    const alertBox = document.getElementById('alert-box');
+    alertBox.textContent = message;
+    alertBox.style.display = 'block';
+    alertBox.classList.add('show');
+    setTimeout(() => {
+      alertBox.classList.remove('show');
+      alertBox.style.display = 'none';
+    }, duration);
+  }
+
+  function showNotification(text) {
+    if (Notification.permission === 'granted') {
+      new Notification(text);
+    } else if (Notification.permission !== 'denied') {
+      Notification.requestPermission().then(permission => {
+        if (permission === 'granted') {
+          new Notification(text);
+        }
+      });
+    }
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const username = form.username.value.trim();
+    const password = form.password.value;
+
+    if (!username || !password) {
+      showAlert('Iltimos, barcha maydonlarni to‘ldiring!');
+      return;
+    }
+
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+    const userIndex = users.findIndex(u => u.username === username && u.password === password);
+
+    if (userIndex !== -1) {
+      const now = new Date().toLocaleString();
+      users[userIndex].lastLogin = now;
+      const currentUser = users[userIndex];
+
+      localStorage.setItem('users', JSON.stringify(users));
+      localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+      showAlert('Kirish muvaffaqiyatli!');
+      showNotification(`Xush kelibsiz, ${username}!`);
+
+      setTimeout(() => {
+        window.location.href = 'GUZAL.html';
+      }, 1500);
+    } else {
+      showAlert('Foydalanuvchi nomi yoki parol noto‘g‘ri!');
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const registerLink = document.getElementById('register-link');
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    if (currentUser && currentUser.username && registerLink) {
+      registerLink.style.display = 'none';
+    }
+
+    // Запросить разрешение на уведомления при первой загрузке
+    if (Notification.permission !== 'granted') {
+      Notification.requestPermission();
+    }
+  });
+</script>
+
+</body>
+</html>

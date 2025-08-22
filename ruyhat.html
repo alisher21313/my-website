@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Ro‘yxatdan o‘tish</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="alert-box" class="alert success" style="display: none;"></div>
+
+  <div class="register-page">
+    <div class="register-box">
+      <a href="main.html" class="back-btn" style="color: #fff;">Orqaga</a>
+      <h2>Ro‘yxatdan o‘tish</h2>
+      <form id="register-form">
+        <input type="text" name="fullname" placeholder="To‘liq ism" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="text" name="username" placeholder="Foydalanuvchi nomi" required />
+        <input type="password" name="password" placeholder="Parol" required />
+        <button type="submit" class="btn-large">Ro‘yxatdan o‘tish</button>
+      </form>
+      <p>Allaqachon akkauntingiz bormi? <a href="login.html">Kirish</a></p>
+    </div>
+  </div>
+  <style>
+    /* Umumiy sahifa dizayni */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(90deg, var(--accent2) 10%, var(--primary) 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+body{
+  background-color: linear-gradient(90deg, var(--accent2) 10%, var(--primary) 100%);
+}
+
+/* Ro‘yxatdan o‘tish va tizimga kirish uchun umumiy stil */
+.login-page,
+.register-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.login-box,
+.register-box {
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-box h2,
+.register-box h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.login-box input,
+.register-box input {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.btn-large {
+  width: 100%;
+  padding: 12px;
+  background-color: #00f2fe;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-large:hover {
+  background-color: #4facfe;
+}
+
+.alert {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: white;
+  z-index: 9999;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  opacity: 0.95;
+}
+
+.alert.success {
+  background-color: #28a745;
+}
+
+.alert.error {
+  background-color: #dc3545;
+}
+
+.alert.show {
+  display: block;
+}
+
+a {
+  color: #00f2fe;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: none;
+  border: 1px solid #fff;
+  padding: 8px 15px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+  </style>
+
+  <script>
+    const form = document.getElementById('register-form');
+
+    function showAlert(message, duration = 3000) {
+      const alertBox = document.getElementById('alert-box');
+      alertBox.textContent = message;
+      alertBox.style.display = 'block';
+      alertBox.classList.add('show');
+      setTimeout(() => {
+        alertBox.classList.remove('show');
+        alertBox.style.display = 'none';
+      }, duration);
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const fullname = form.fullname.value.trim();
+      const email = form.email.value.trim();
+      const username = form.username.value.trim();
+      const password = form.password.value;
+
+      if (!fullname || !email || !username || !password) {
+        showAlert('Iltimos, barcha maydonlarni to‘ldiring!');
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+      const userExists = users.some(user => user.username === username);
+      if (userExists) {
+        showAlert('Bu foydalanuvchi nomi allaqachon mavjud!');
+        return;
+      }
+
+      users.push({ fullname, email, username, password });
+      localStorage.setItem('users', JSON.stringify(users));
+
+      showAlert('Ro‘yxatdan o‘tish muvaffaqiyatli!');
+      setTimeout(() => {
+        window.location.href = 'main.html';
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
